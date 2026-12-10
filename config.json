@@ -1,1 +1,19 @@
-
+{
+    "daysBefore": 7,
+    "daysAfter": 14,
+    "cacheDuration": 300,
+    "timezone": "Europe/Berlin",
+    "users": [
+        {
+            "school": "brghallein",
+            "username": "schoerflo",
+            "password": "Foldi12345",
+            "baseurl": "https://brghallein.webuntis.com/",
+            "friendlyName": "schoerflo",
+            "language": "en",
+            "cancelledDisplay": "mark",
+            "showHolidays": true,
+            "accessToken": "my-secret-token"
+        }
+    ]
+}
