@@ -1,5 +1,4 @@
 import fs from "fs/promises";
-import { watch } from "fs";
 import path from "path";
 import { Config } from "./types";
 
@@ -26,18 +25,15 @@ class ConfigManager {
 
     async init(): Promise<void> {
         await this.reload();
-
-        watch(this.filePath, async (eventType) => {
-            if (eventType !== "change") return;
-            try {
-                await this.reload();
-                console.log(`[config] Reloaded from ${this.filePath}`);
-            } catch (err) {
-                console.error(`[config] Failed to reload:`, err);
-            }
-        });
+watch(this.filePath, async (eventType) => {
+    if (eventType !== "change") return;
+    try {
+        await this.reload();
+        console.log(`[config] Reloaded from ${this.filePath}`);
+    } catch (err) {
+        console.error(`[config] Failed to reload:`, err);
     }
-
+});
     private async reload(): Promise<void> {
         const raw = await fs.readFile(this.filePath, "utf8");
         const cfg = JSON.parse(raw) as Config;
